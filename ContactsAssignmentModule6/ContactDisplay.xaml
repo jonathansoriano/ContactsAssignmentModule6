@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ContactsAssignmentModule6.ContactDisplay"
+             Title="ContactDisplay"
+             NavigationPage.HasNavigationBar="False">
+    
+    <Grid RowDefinitions="Auto,*" Margin="2"> <!--2 rows, First row get's size automatically, the other get's size from whatever is left from first row-->
+        <Frame Grid.Row="0" BackgroundColor="LightBlue" Padding="10">
+            <Label Text="Contacts" FontSize="20" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+        </Frame>
+
+        <CollectionView Grid.Row="1" 
+                x:Name="CvContacts" 
+                IsGrouped="True" 
+                SelectionMode="Single" 
+                SelectionChanged="CvContacts_SelectionChanged"> <!--Event Handler for when a selection is made-->
+            <CollectionView.ItemsLayout> <!--Organizes the items in the Collection view, items will be vertical and is one column?-->
+                <GridItemsLayout Orientation="Vertical" Span="1"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.GroupHeaderTemplate> <!--Starts at the beginning of each group-->
+                <DataTemplate>
+                    <Label FontSize="20" FontAttributes="Bold" TextColor="AntiqueWhite" BackgroundColor="Gray" Text="{Binding GroupName}"/>
+                </DataTemplate>
+            </CollectionView.GroupHeaderTemplate>
+            <CollectionView.ItemTemplate> <!--The actual items in the CollectionView-->
+                <DataTemplate>
+                    <VerticalStackLayout Margin="20" Padding="10" >
+                        <Image HeightRequest="60" WidthRequest="60" HorizontalOptions="Start" Source="{Binding ImageName}"/>
+                        <Label FontSize="Medium" Text="{Binding Name}" HorizontalOptions="Start"/>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
